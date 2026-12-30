@@ -1,0 +1,19 @@
+meta {
+  name: Delete
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://127.0.0.1:8000/urls/deleteMe
+  body: json
+  auth: none
+}
+
+body:json {
+  http://127.0.0.1:8000/urls/deleteMe
+}
+
+assert {
+  res.status: eq 204
+}

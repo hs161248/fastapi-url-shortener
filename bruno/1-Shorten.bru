@@ -1,0 +1,22 @@
+meta {
+  name: Shorten
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8000/shorten
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "original_url": "https://www.example.com",
+    "custom_alias": "deleteMe"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

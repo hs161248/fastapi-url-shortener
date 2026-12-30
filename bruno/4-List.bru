@@ -1,0 +1,20 @@
+meta {
+  name: List
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://127.0.0.1:8000/urls?skip=100&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  skip: 100
+  limit: 10
+}
+
+assert {
+  res.status: eq 200
+}
